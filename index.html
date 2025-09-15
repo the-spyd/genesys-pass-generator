@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>GENESYS</title>
+    <meta name="description" content="Secure offline password generator with terminal-inspired interface">
+    <link rel="stylesheet" href="style.css">
+    <link rel="apple-touch-icon" sizes="180x180" href="assets/icons/apple-touch-icon.png">
+    <link rel="icon" type="image/png" sizes="32x32" href="assets/icons/favicon-32x32.png">
+    <link rel="icon" type="image/png" sizes="16x16" href="assets/icons/favicon-16x16.png">
+    <link rel="manifest" href="assets/icons/site.webmanifest">
+</head>
+<body>
+    <canvas id="matrix-canvas"></canvas>
+    <div class="overlay-scanlines"></div>
+
+    <main class="container">
+        <header>
+            <h1> GENESYS PASSWORD GENERATOR </h1>
+            <div class="header-diag">[ Integrity Check: PASSED ] [ Mode: SECURE ]</div>
+        </header>
+
+        <section class="core-interface">
+            <div class="panel controls-panel">
+                <h2>[ CONFIGURATION ]</h2>
+                <div class="form-group">
+                    <label for="platform-select">Platform:</label>
+                    <select id="platform-select">
+                        <option value="Custom">-- Custom --</option>
+                        <option value="Gmail">Gmail</option>                      
+                        <option value="Instagram">Instagram</option>
+                        <option value="Facebook">Facebook</option>
+                        <option value="Twitter">Twitter</option>
+                        <option value="Snapchat">Snapchat</option>
+                        <option value="GitHub">GitHub</option>
+                        <option value="Discord">Discord</option>
+                        <option value="Netflix">Netflix</option>
+                    </select>
+                    <input type="text" id="custom-platform-input" placeholder="Enter Custom Name" style="display: none;">
+                </div>
+                <div class="form-group">
+                    <label for="username-input">Username, Mobile no., or Email id (Optional):</label>
+                    <input type="text" id="username-input" placeholder="e.g., operator_x or +911234567890 or email@example.com">
+                </div>
+                <div class="form-group">
+                    <label>Character Sets:</label>
+                    <div class="checkbox-group">
+                        <label><input type="checkbox" id="uppercase-check" checked> A-Z</label>
+                        <label><input type="checkbox" id="lowercase-check" checked> a-z</label>
+                        <label><input type="checkbox" id="numbers-check" checked> 0-9</label>
+                        <label><input type="checkbox" id="symbols-check" checked> !@#$%^&*</label>
+                    </div>
+                </div>
+                <div class="form-group">
+                    <label for="length-slider">Length: <span id="length-value">14</span></label>
+                    <input type="range" id="length-slider" min="6" max="30" value="14">
+                </div>
+                <button id="generate-btn" class="action-button">[ GENERATE ]</button>
+            </div>
+
+            <div class="panel output-panel">
+                <h2>[ OUTPUT TERMINAL ]</h2>
+                <div class="strength-visualizer">
+                    <div class="meter-gauge">
+                        <div class="meter-needle" id="meter-needle"></div>
+                    </div>
+                    <div id="strength-text">Awaiting Generation...</div>
+                </div>
+                <div id="password-outputs">
+                    <div class="password-entry"><span class="password-text" data-output-id="0"></span><button class="copy-btn" data-target-id="0">COPY</button></div>
+                    <div class="password-entry"><span class="password-text" data-output-id="1"></span><button class="copy-btn" data-target-id="1">COPY</button></div>
+                    <div class="password-entry"><span class="password-text" data-output-id="2"></span><button class="copy-btn" data-target-id="2">COPY</button></div>
+                </div>
+                <div class="entropy-display">Entropy Bits: <span id="entropy-value">0.00</span></div>
+            </div>
+        </section>
+
+        <section class="auxiliary-panels">
+            <div class="panel history-panel">
+                <h2>[ SESSION HISTORY ]</h2>
+                <ul id="history-list"></ul>
+                <div class="button-group">
+                    <button id="export-btn" class="util-button">Export .txt</button>
+                    <button id="download-json-btn" class="util-button">JSON</button>
+                    <button id="download-csv-btn" class="util-button">CSV</button>
+                </div>
+            </div>
+
+            <div class="panel suggestions-panel">
+                <h2>[ SECURE SUGGESTIONS ]</h2>
+                <ul id="suggestions-list"></ul>
+                <button id="load-suggestions-btn" class="util-button">Load Intel</button>
+            </div>
+        </section>
+        
+        <footer>
+            <div class="settings-toggles">
+                 <label class="toggle-switch">
+                    <input type="checkbox" id="theme-toggle">
+                    <span class="slider"></span>
+                    ALT THEME
+                </label>
+            </div>
+            <div class="branding">
+                Built by <a href="https://instagram.com/spyd.exe" class="ig-link" target="_blank" rel="noopener">@spyd.exe</a>
+            </div>
+        </footer>
+    </main>
+    <script src="script.js"></script>
+</body>
+</html>
